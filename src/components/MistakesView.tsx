@@ -978,7 +978,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
                   </div>
                 )}
 
-                {/* 展开完整答案与讲义解析 */}
+                {/* 展开完整答案与参考解析 */}
                 {isExpanded && (
                   <div
                     className="card-soft"
@@ -999,7 +999,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
                       <RichText text={m.correctAnswer} />
                     </div>
                     <div style={{ color: 'var(--color-body-strong)', lineHeight: 1.65 }}>
-                      <strong>完整讲义解析：</strong>
+                      <strong>完整参考解析：</strong>
                       <RichText text={m.explanation} />
                     </div>
                   </div>

@@ -63,7 +63,7 @@ function escapeHtml(text) {
 
 function stripExamTag(stem) {
   return String(stem ?? '')
-    .replace(/^【(?:课堂留白|课堂留白考点|课堂留白辨析|讲义勘误判别|读图留白)[^】]*】\s*/g, '')
+    .replace(/^【[^】]{1,20}】\s*/g, '')
     .trim();
 }
 
@@ -734,7 +734,7 @@ function buildQuestionPaperHtml(paper) {
 }
 
 function blankBadge(q) {
-  return q.isBlankPoint ? '<span class="blank-badge">★ 课堂留白重点</span>' : '';
+  return q.isBlankPoint ? '<span class="blank-badge">★ 核心高频考点</span>' : '';
 }
 
 function renderKeywordChips(keywords) {
@@ -796,7 +796,7 @@ function buildAnswerKeyHtml(paper) {
       return `
       <div class="ans-item ${q.isBlankPoint ? 'is-blank' : ''}">
         <div class="ans-stem"><strong>${i + 1}.</strong> <span class="ans-main-val">${escapeHtml(primary)}</span>${altText}${blankBadge(q)}</div>
-        <div class="ans-meta"><strong>原题干：</strong>${escapeHtml(stripExamTag(q.stem))}<br /><strong>解析：</strong>${escapeHtml(q.explanation)}</div>
+        <div class="ans-meta"><strong>题目：</strong>${escapeHtml(stripExamTag(q.stem))}<br /><strong>解析：</strong>${escapeHtml(q.explanation)}</div>
       </div>`;
     })
     .join('');
@@ -852,7 +852,7 @@ function buildAnswerKeyHtml(paper) {
 <body>
   <header class="ans-header">
     <h1 class="ans-title">《基础土壤学》（${paper.id} 卷）参考答案与解析</h1>
-    <div class="ans-sub">2026年12月3日 下午15:20 · 满分 100 分 · 共 41 题（含 ${blankCount} 道标注 ★ 的课堂留白重点题）</div>
+    <div class="ans-sub">2026年12月3日 下午15:20 · 满分 100 分 · 共 41 题（含 ${blankCount} 道标注 ★ 的核心高频考点题）</div>
   </header>
 
   <section class="section">

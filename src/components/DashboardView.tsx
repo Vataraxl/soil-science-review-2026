@@ -113,14 +113,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <span className="badge badge-coral">2026 秋季学期 · 讲义全覆盖</span>
-              <span className="badge badge-cream">16 份讲义 PDF · 离线单文件</span>
+              <span className="badge badge-coral">2026 秋季学期 · 考纲全覆盖</span>
+              <span className="badge badge-cream">6 章核心体系 · 离线单文件</span>
             </div>
             <h1 style={{ fontSize: 'clamp(28px, 3.2vw, 38px)', lineHeight: 1.15 }}>
               基础土壤学期末高分复习台
             </h1>
             <p style={{ fontSize: 15, color: 'var(--color-body)', maxWidth: 560 }}>
-              精准映射第 1 至第 6 章讲义原文页码、全量课堂留白重点、4 套物理化学交互实验室、SM-2
+              系统整合第 1 至第 6 章知识图谱、核心重点问答、4 套物理化学交互实验室、SM-2
               记忆闪卡与双套百分制模拟考卷。支持纯离线双击运行与打印小抄。
             </p>
           </div>
@@ -139,7 +139,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
               }
             >
               <Sparkles size={16} />
-              <span>攻克课堂留白重点</span>
+              <span>攻克核心重点问答</span>
             </button>
             <button
               type="button"
@@ -224,7 +224,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
                 padding: '12px 14px',
               }}
             >
-              <div style={{ fontSize: 12, color: 'var(--color-on-dark-soft)' }}>课堂留白已掌握</div>
+              <div style={{ fontSize: 12, color: 'var(--color-on-dark-soft)' }}>核心问答已掌握</div>
               <div style={{ fontSize: 20, fontWeight: 600, marginTop: 2 }}>
                 {summary.masteredBlanks}{' '}
                 <span style={{ fontSize: 13, fontWeight: 400, color: 'var(--color-on-dark-soft)' }}>
@@ -302,7 +302,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
         </div>
       </section>
 
-      {/* 期中小测薄弱项急救包 & 全书讲义留白直达 */}
+      {/* 期中小测薄弱项急救包 & 核心重点直达 */}
       <section
         className="card-cream mobile-card-pad"
         style={{
@@ -326,7 +326,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
               <span className="badge badge-coral">🩺 期中小测薄弱项急救包</span>
               <span className="badge badge-cream">
-                全书留白 {summary.masteredBlanks}/{summary.totalBlanks} 已攻克（含笔记已校对 {summary.userNotesTotal} 条）
+                核心问答 {summary.masteredBlanks}/{summary.totalBlanks} 已攻克（含重点笔记 {summary.userNotesTotal} 条）
               </span>
             </div>
             <h2 style={{ fontSize: 21 }}>针对期中失分点：胶体双电层四层构造 × 蒙脱石/高岭石秒判</h2>
@@ -347,7 +347,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
               onClick={() => onNavigate('blanks')}
             >
               <Sparkles size={15} />
-              <span>攻克全书 {summary.totalBlanks} 条讲义留白</span>
+              <span>攻克全书 {summary.totalBlanks} 条核心重点问答</span>
             </button>
           </div>
         </div>
@@ -516,9 +516,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             <span className="badge badge-coral-soft">核心高频必考</span>
             <Sparkles size={18} color="var(--color-primary)" />
           </div>
-          <h3 style={{ fontSize: 17 }}>课堂留白默写工作台</h3>
+          <h3 style={{ fontSize: 17 }}>核心重点默写工作台</h3>
           <p style={{ fontSize: 13, color: 'var(--color-muted)', flex: 1 }}>
-            已实练 {summary.practicedBlanks} 条留白，支持关键词自动扫描采分与保存个人板书手记。
+            已实练 {summary.practicedBlanks} 条重点问答，支持关键词自动扫描采分与保存个人笔记。
           </p>
           <button
             type="button"
@@ -638,7 +638,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
         </div>
       </section>
 
-      {/* 六章讲义进度矩阵 */}
+      {/* 六章核心知识矩阵 */}
       <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div
           style={{
@@ -650,9 +650,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
           }}
         >
           <div>
-            <h2 style={{ fontSize: 26 }}>六章讲义知识矩阵</h2>
+            <h2 style={{ fontSize: 26 }}>六章核心知识矩阵</h2>
             <p style={{ fontSize: 14, color: 'var(--color-muted)', marginTop: 4 }}>
-              按 2026 年基础土壤学课程讲义全册章节编排，点击章节直接进入对应知识图谱或课堂留白。
+              按 2026 年基础土壤学课程大纲六章体系编排，点击章节直接进入对应知识图谱或核心重点默写。
             </p>
           </div>
           <button
@@ -706,7 +706,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
                       gap: 8,
                     }}
                   >
-                    <span className="badge badge-cream">第 {ch.number} 章 · {ch.sourcePdfs.length} 份讲义</span>
+                    <span className="badge badge-cream">第 {ch.number} 章 · {ch.sourcePdfs.length} 讲</span>
                     <span style={{ fontSize: 12, color: 'var(--color-muted)' }}>
                       {ch.flashcards.length} 张闪卡
                     </span>
@@ -781,7 +781,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
                         marginBottom: 4,
                       }}
                     >
-                      <span>课堂留白攻克 ({doneBlanks}/{totalBlanks})</span>
+                      <span>重点问答攻克 ({doneBlanks}/{totalBlanks})</span>
                       <span>{blankPct}%</span>
                     </div>
                     <div
@@ -819,7 +819,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
                           onNavigate('blanks', { blankId: ch.blanks[0].id })
                         }
                       >
-                        留白 ({totalBlanks})
+                        重点 ({totalBlanks})
                       </button>
                     )}
                   </div>
@@ -847,7 +847,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             考前冲刺 · 动态生成 A4 纸质救命小抄
           </h2>
           <p style={{ fontSize: 14, color: 'rgba(255, 255, 255, 0.9)', marginTop: 6 }}>
-            一键汇聚全部 6 章课堂留白补全、个人课堂手记、核心计算公式、高频对比表格及个人错题清单，支持自定义勾选后直接打印或另存为 PDF。
+            一键汇聚全部 6 章核心重点问答、个人学习笔记、核心计算公式、高频对比表格及个人错题清单，支持自定义勾选后直接打印或另存为 PDF。
           </p>
         </div>
         <button
@@ -887,7 +887,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
           <div>
             <h3 style={{ fontSize: 16 }}>纸质打印 PDF 资料包下载</h3>
             <p style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 2 }}>
-              手机与电脑均支持直接预览或下载打印（黑白双面打印推荐先下背诵手册）
+              手机与电脑均支持直接预览或下载打印（黑白双面打印推荐先下高频精编背诵手册）
             </p>
           </div>
           <span className="badge badge-cream">A4 高清矢量 · 离线可用</span>
@@ -902,14 +902,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
         >
           <a
             href="./downloads/soil-notes-bw-2026.pdf"
-            download="2026基础土壤学_知识点背诵手册_黑白打印版.pdf"
+            download="2026基础土壤学_高频知识点精背手册_黑白打印版.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary"
             style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
           >
             <Download size={15} style={{ flexShrink: 0 }} />
-            <span>知识点背诵手册（黑白 28 页）</span>
+            <span>高频知识点精背手册（12–16 页高频精编舒朗黑白打印版）</span>
           </a>
 
           <a

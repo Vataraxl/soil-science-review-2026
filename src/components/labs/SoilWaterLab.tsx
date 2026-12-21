@@ -241,7 +241,7 @@ export const SoilWaterLab: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <Droplets size={18} color="var(--color-primary)" />
             <h3 style={{ fontSize: '16px', fontWeight: 600 }}>土壤水分常数、三相与土水势标尺实验室</h3>
-            <span className="badge badge-cream">第二章2 P1–P3 · 第二章3 P2–P9</span>
+            <span className="badge badge-cream">第二章 · 三相比例、水分常数与土水势</span>
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {(['sand', 'loam', 'clay'] as SoilTextureType[]).map((key) => (
@@ -407,7 +407,7 @@ export const SoilWaterLab: React.FC = () => {
               );
             })()}
 
-            {/* 讲义理想三相柱 (固50% / 液25% / 气25%) 作为对照 */}
+            {/* 理想三相柱 (固50% / 液25% / 气25%) 作为对照 */}
             <g opacity={0.82}>
               <rect x={285} y={195 - 0.5 * 165} width={76} height={0.5 * 165} fill="#a97c5b" />
               <rect x={285} y={195 - 0.75 * 165} width={76} height={0.25 * 165} fill="#4a90c2" />
@@ -424,12 +424,12 @@ export const SoilWaterLab: React.FC = () => {
                 气 25%
               </text>
               <text x={323} y={215} textAnchor="middle" fontSize={12} fill="#6c6a64">
-                讲义参考（第二章1 P1）
+                理想土壤参考
               </text>
             </g>
           </svg>
 
-          {/* 容重与比重规律卡（第二章2 P1 留白与思考题） */}
+          {/* 容重与比重规律卡 */}
           <div
             className="card-soft"
             style={{
@@ -443,7 +443,7 @@ export const SoilWaterLab: React.FC = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <strong style={{ color: 'var(--color-ink)' }}>
                 <Scale size={14} style={{ verticalAlign: 'text-bottom', marginRight: '5px' }} />
-                课堂留白：土壤容重（{'<'}）土壤比重（密度）
+                核心规律：土壤容重（{'<'}）土壤比重（密度）
               </strong>
               <span className="badge badge-coral-soft">
                 {metrics.bd.toFixed(2)} &lt; {metrics.pd} g/cm³
@@ -601,7 +601,7 @@ export const SoilWaterLab: React.FC = () => {
           </div>
 
           <div style={{ fontSize: '12.5px', color: 'var(--color-muted)', lineHeight: 1.55 }}>
-            <strong>记忆考点（第二章3 P8–P9）：</strong>
+            <strong>记忆考点（有效水比较）：</strong>
             毛管持水量（地下毛管上升水最大量）<strong>恒大于</strong>田间持水量（悬着水最大量）；
             有效水下限 = 凋萎系数，上限 = 田间持水量。沙土→黏土有效水最大含量依次为：砂土 9%、轻壤 16%、中壤/重壤/粘土 15%。
           </div>

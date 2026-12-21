@@ -78,7 +78,7 @@ export const LabsView: React.FC<LabsViewProps> = ({ initialLab = 'texture' }) =>
             <span className="badge badge-coral-soft">四大动态沙盒</span>
           </div>
           <p style={{ fontSize: '14px', color: 'var(--color-muted)', marginTop: '6px' }}>
-            围绕 2026 讲义核心计算与图表难点打造：支持实时参数联动、矢量图解与互动排序默写闯关。
+            围绕核心土壤学计算与图表难点打造：支持实时参数联动、矢量图解与互动排序默写闯关。
           </p>
         </div>
       </div>

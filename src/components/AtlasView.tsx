@@ -32,9 +32,9 @@ export interface AtlasViewProps {
 
 /**
  * 全书知识图谱视图：
- * 1. 支持按 6 章讲义切换、实时关键词检索、仅看含课堂留白知识点、仅看未掌握过滤；
+ * 1. 支持按 6 章切换、实时关键词检索、仅看核心高频考点、仅看未掌握过滤；
  * 2. 支持一键开启/关闭「挖空背诵（Cloze）」模式并可一键重新全部遮盖；
- * 3. 展示来源 PDF 与原页码、结构化要点、对比表格、深色公式面板与课堂留白直达跳转。
+ * 3. 展示静默页码角标、结构化要点、对比表格、深色公式面板与重点默写直达跳转。
  */
 export const AtlasView: React.FC<AtlasViewProps> = ({
   progress,
@@ -68,7 +68,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
     }
   }, [initialSearch, initialChapterId]);
 
-  // 索引所有课堂留白条目，方便关联跳转
+  // 索引所有核心重点问答条目，方便关联跳转
   const blankById = useMemo(() => {
     const map = new Map<string, ClassroomBlank>();
     for (const blank of allBlanks) {
@@ -131,7 +131,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
     return undefined;
   };
 
-  // 按章节、留白标记、掌握状态与关键词筛选知识点
+  // 按章节、核心考点标记、掌握状态与关键词筛选知识点
   const filteredChapters = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
@@ -231,18 +231,18 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span className="badge badge-coral-soft">
                 <BookOpen size={13} />
-                <span>2026 讲义全书图谱</span>
+                <span>2026 全书知识图谱</span>
               </span>
               <span className="badge badge-cream">
                 已掌握 {overallStats.masteredKps} / {overallStats.totalKps} 个知识点
               </span>
               <span className="badge badge-amber">
-                含课堂留白关联 {overallStats.totalBlankKps} 项
+                核心高频考点 {overallStats.totalBlankKps} 项
               </span>
             </div>
             <h1 style={{ fontSize: 28 }}>土壤学知识图谱与挖空背诵</h1>
             <p style={{ fontSize: 14, color: 'var(--color-muted)' }}>
-              按 16 份授课讲义原文页码梳理核心概念、对比表格与公式推导，可随时开启一键挖空检验记忆。
+              系统梳理全 6 章核心概念、对比表格与计算公式，支持关键词检索与一键挖空检验记忆。
             </p>
           </div>
 
@@ -338,7 +338,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
               className="input-field"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="实时过滤知识点标题、术语、公式、PDF 文件名或页码…"
+              placeholder="实时过滤知识点标题、术语、公式、标签或页码…"
               style={{ paddingLeft: 36, paddingRight: searchQuery ? 34 : 14 }}
             />
             {searchQuery && (
@@ -376,7 +376,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
             onClick={() => setOnlyBlankRelated((v) => !v)}
           >
             <Sparkles size={14} />
-            <span>仅看含课堂留白知识点</span>
+            <span>仅看核心高频考点</span>
           </button>
 
           <button
@@ -418,7 +418,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
           >
             <span>
               🙈 <strong>挖空背诵模式已激活：</strong>
-              讲义中的核心术语已自动转为橙色遮罩胶囊，先在脑中默念，再点击胶囊即可翻开核对。
+              核心术语已自动转为橙色遮罩胶囊，先在脑中默念，再点击胶囊即可翻开核对。
             </span>
           </div>
         )}
@@ -441,7 +441,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
             没有符合当前筛选条件的知识点
           </p>
           <p style={{ fontSize: 13, color: 'var(--color-muted)' }}>
-            可以尝试清空搜索词，或关闭“仅看含课堂留白 / 未掌握”筛选开关。
+            可以尝试清空搜索词，或关闭“仅看核心高频考点 / 未掌握”筛选开关。
           </p>
           <button type="button" className="btn btn-secondary btn-sm" onClick={handleResetFilters}>
             恢复显示全部知识点
@@ -485,30 +485,8 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                       </p>
                     </div>
                     <span className="badge badge-cream">
-                      本章已掌握 {chStat.mastered}/{chStat.total} · 课堂留白 {chapter.blanks.length} 条
+                      本章已掌握 {chStat.mastered}/{chStat.total} · 重点问答 {chapter.blanks.length} 条
                     </span>
-                  </div>
-
-                  {/* 对应讲义 PDF 来源与高频考点 */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-                    <span style={{ fontSize: 12, color: 'var(--color-muted)' }}>讲义来源：</span>
-                    {chapter.sourcePdfs.map((pdf) => (
-                      <span
-                        key={pdf}
-                        style={{
-                          fontSize: 11,
-                          padding: '2px 8px',
-                          borderRadius: 'var(--radius-sm)',
-                          backgroundColor: 'var(--bg-canvas)',
-                          border: '1px solid var(--border-hairline)',
-                          color: 'var(--color-body)',
-                          maxWidth: '100%',
-                          wordBreak: 'break-word',
-                        }}
-                      >
-                        {pdf}
-                      </span>
-                    ))}
                   </div>
 
                   {chapter.examFocus.length > 0 && (
@@ -548,8 +526,8 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                         </span>
                         {sec.title}
                       </h3>
-                      <span style={{ fontSize: 12, color: 'var(--color-muted)', maxWidth: '100%', wordBreak: 'break-word' }}>
-                        {sec.sourcePdfs.join(' · ')}
+                      <span style={{ fontSize: 12, color: 'var(--color-muted)' }}>
+                        共 {sec.points.length} 项知识点
                       </span>
                     </div>
 
@@ -616,15 +594,11 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                                   style={{
                                     fontSize: 12,
                                     border: '1px solid var(--border-hairline)',
-                                    maxWidth: '100%',
-                                    wordBreak: 'break-word',
                                   }}
-                                  title={`讲义原文件：${kp.sourcePdf}`}
+                                  title={`第 ${kp.sourcePage} 页`}
                                 >
                                   <FileText size={12} />
-                                  <span>
-                                    {kp.sourcePdf} · 第 {kp.sourcePage} 页
-                                  </span>
+                                  <span>第 {kp.sourcePage} 页</span>
                                 </span>
 
                                 <button
@@ -658,7 +632,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                               </div>
                             </div>
 
-                            {/* 课堂留白重点联动标记条 */}
+                            {/* 核心高频考点联动标记条 */}
                             {isBlank && (
                               <div
                                 style={{
@@ -685,7 +659,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                                     minWidth: 0,
                                   }}
                                 >
-                                  <span>📝 课堂留白重点</span>
+                                  <span>📝 核心高频考点</span>
                                   {linkedBlank && (
                                     <span
                                       style={{
@@ -703,7 +677,7 @@ export const AtlasView: React.FC<AtlasViewProps> = ({
                                     className="btn btn-primary btn-sm"
                                     onClick={() => onJumpToBlank(linkedBlank.id)}
                                   >
-                                    <span>前往留白工作台默写</span>
+                                    <span>前往重点默写</span>
                                     <ArrowRight size={13} />
                                   </button>
                                 )}

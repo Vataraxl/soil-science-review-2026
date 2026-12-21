@@ -252,9 +252,9 @@ const CATEGORY_PROFILES: Record<TextureRegion['category'], TextureProfile> = {
   },
 };
 
-// 讲义原题与典型教学预设
+// 经典例题与典型教学预设
 const PRESETS = [
-  { label: '讲义例题（黏壤土）', sand: 35, silt: 40, clay: 25, note: '第二章1 P5 查询举例：砂35% 黏25% 粉40%' },
+  { label: '经典例题（黏壤土）', sand: 35, silt: 40, clay: 25, note: '典型查图示例：砂35% 黏25% 粉40%' },
   { label: '典型砂土', sand: 92, silt: 5, clay: 3, note: '热性土 · 发小苗不发老苗' },
   { label: '理想壤土', sand: 45, silt: 42, clay: 13, note: '水肥气热协调 · 农业理想质地' },
   { label: '粉砂壤土（黄土特征）', sand: 20, silt: 68, clay: 12, note: '黄土地区常见，毛管作用明显' },
@@ -431,7 +431,7 @@ export const TextureTriangleLab: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Compass size={18} color="var(--color-primary)" />
             <h3 style={{ fontSize: '16px', fontWeight: 600 }}>国际制（ISSS）土壤质地三角图交互沙盒</h3>
-            <span className="badge badge-cream">第二章1 P4–P5 表2.3 &amp; 图2.2</span>
+            <span className="badge badge-cream">第二章 · 国际制（ISSS）质地三角图</span>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--color-muted)' }}>
             拖动右侧三元滑块或直接在三角形内点击拖拽定位，观察三条平行辅助线交点与 12 级质地实时判定。
@@ -685,7 +685,7 @@ export const TextureTriangleLab: React.FC = () => {
               pointerEvents="none"
             />
 
-            {/* 三边刻度线与数值（严格还原图 2.2 方向） */}
+            {/* 三边刻度线与数值（国际制三角图坐标方向） */}
             {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((val) => {
               // 1. 左斜边：黏粒 0(左下) -> 100(顶)
               const [clx, cly] = ternaryToXY(100 - val, 0, val);

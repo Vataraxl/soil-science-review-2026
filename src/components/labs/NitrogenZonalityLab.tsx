@@ -36,7 +36,7 @@ const ZONALITY_TRACKS: Record<ZonalityTrack['id'], ZonalityTrack> = {
     title: '东部湿润区纬度地带性（自北向南）',
     directionHint: '请按「自北向南（黑龙江 → 海南）」顺序点击排列',
     kind: 'horizontal',
-    sourceRef: '第五章2 P6 纬度地带性图',
+    sourceRef: '第五章 · 纬度地带性',
     mnemonic: '北暗棕、鲁棕、苏黄棕，南红黄壤到海南砖红壤（热量递增，脱硅富铁铝增强）。',
     nodes: [
       {
@@ -91,7 +91,7 @@ const ZONALITY_TRACKS: Record<ZonalityTrack['id'], ZonalityTrack> = {
     title: '北方干旱带经度地带性（自东向西）',
     directionHint: '请按「自东向西（湿润 → 极端干旱）」顺序点击排列',
     kind: 'horizontal',
-    sourceRef: '第五章2 P6 经度地带性图',
+    sourceRef: '第五章 · 经度地带性',
     mnemonic: '暗棕 → 黑土 → 黑钙 → 栗钙 → 灰钙 → 灰漠 → 灰棕漠（降水递减，淋溶减弱、钙积/积盐增强）。',
     nodes: [
       {
@@ -164,7 +164,7 @@ const ZONALITY_TRACKS: Record<ZonalityTrack['id'], ZonalityTrack> = {
     title: '秦岭北坡山地垂直带谱（自山麓向山顶）',
     directionHint: '请按「自低海拔山麓 → 高海拔山顶」顺序点击排列',
     kind: 'vertical',
-    sourceRef: '第五章2 P6 垂直地带性剖面图（左北坡）',
+    sourceRef: '第五章 · 垂直地带性剖面',
     mnemonic: '塿土打底，褐土(500m)→淋溶褐土(820m)→山地棕壤(1300m)→山地暗棕壤(2200m)→山地草甸土(3000m)→原始土壤(3700m)。',
     nodes: [
       {
@@ -237,7 +237,7 @@ const ZONALITY_TRACKS: Record<ZonalityTrack['id'], ZonalityTrack> = {
     title: '喜马拉雅山（珠峰）南坡垂直带谱',
     directionHint: '请按「自山麓（500m）→ 雪线以下（5500m）」顺序点击排列',
     kind: 'vertical',
-    sourceRef: '第五章2 P7 喜马拉雅山南坡土壤垂直分布图',
+    sourceRef: '第五章 · 喜马拉雅山南坡垂直分布',
     mnemonic: '红黄壤 → 山地黄棕壤 → 山地酸性棕壤 → 山地漂灰土 → 棕毡土 → 草毡土 → 高山寒漠土。',
     nodes: [
       {
@@ -512,7 +512,7 @@ export const NitrogenZonalityLab: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <Sprout size={18} color="var(--color-primary)" />
             <h3 style={{ fontSize: '16px', fontWeight: 600 }}>有机物料 C/N 比与 Eh 氮素转化路径实验室</h3>
-            <span className="badge badge-cream">第四章3 P1 · 第四章4 P3–P4 · 第三章3 P7</span>
+            <span className="badge badge-cream">第四章 碳氮转化 · 第三章 氧化还原</span>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {CN_PRESETS.map((p) => (
@@ -536,7 +536,7 @@ export const NitrogenZonalityLab: React.FC = () => {
             alignItems: 'start',
           }}
         >
-          {/* 左侧：C/N 比滑块与讲义动态双曲线图 */}
+          {/* 左侧：C/N 比滑块与碳氮矿化/固持动态双曲线图 */}
           <div className="card-soft" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
               <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--color-ink)' }}>
@@ -967,7 +967,7 @@ export const NitrogenZonalityLab: React.FC = () => {
               </div>
 
               <div style={{ fontSize: '12.5px', color: 'var(--color-muted)', lineHeight: 1.55 }}>
-                <strong>非地带性提醒（第五章2 P7）：</strong>
+                <strong>非地带性提醒（第五章）：</strong>
                 除上述纬度、经度、垂直三大地带性外，受局部地形、水文、母质、人为影响失去地带性特征的土壤称为<strong>非地带性土（区域性土）</strong>，代表土类包括：磷质石灰土（鸟粪土）、紫色土、水稻土、沼泽土、菜园土。
               </div>
             </div>

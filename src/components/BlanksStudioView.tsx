@@ -87,8 +87,8 @@ function evaluateBlankKeywords(input: string, keywords: string[]) {
 }
 
 /**
- * 课堂留白重点攻克工作台：
- * 一站式完成 16 份讲义课堂留白的筛选、全部遮罩/展开、在线默写采分、权威补全再挖空及课堂板书手记保存。
+ * 核心重点默写工作台：
+ * 一站式完成全书核心重点问答的筛选、全部遮罩/展开、在线默写采分、标准答案再挖空及个人复习手记保存。
  */
 export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
   progress,
@@ -143,7 +143,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
     }
   }, [initialOnlyUserNotes]);
 
-  // 响应外部跳转至特定留白条目
+  // 响应外部跳转至特定重点条目
   useEffect(() => {
     if (!initialBlankId) return;
     setHighlightedBlankId(initialBlankId);
@@ -174,7 +174,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
     [],
   );
 
-  // 总体留白统计
+  // 总体重点问答统计
   const stats = useMemo(() => {
     const total = allBlanks.length;
     const mastered = allBlanks.filter((b) => progress.blankRecords[b.id]?.mastered).length;
@@ -189,7 +189,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
     return { total, mastered, practiced, coreCount, userNotesTotal, userNotesMastered };
   }, [progress.blankRecords, userClassNoteBlanks]);
 
-  // 多条件过滤（我的课堂重点模式默认按 classNoteIndex 升序）
+  // 多条件过滤（已校对重点模式默认按 classNoteIndex 升序）
   const filteredBlanks = useMemo(() => {
     const q = searchText.trim().toLowerCase();
     const sourceList = scopeMode === 'userNotes' ? userClassNoteBlanks : allBlanks;
@@ -282,10 +282,10 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               <span className="badge badge-coral">
                 <Sparkles size={13} />
-                <span>讲义高频留白攻克</span>
+                <span>核心高频考点攻克</span>
               </span>
               <span className="badge badge-cream">
-                全书留白已掌握 {stats.mastered} / {stats.total} 条
+                全部重点已掌握 {stats.mastered} / {stats.total} 条
               </span>
               <span className="badge badge-teal">
                 笔记已校对 {stats.userNotesMastered} / {stats.userNotesTotal} 条
@@ -294,9 +294,9 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                 已实练 {stats.practiced} 条 · 核心必考 {stats.coreCount} 条
               </span>
             </div>
-            <h1 style={{ fontSize: 'clamp(22px, 3.2vw, 28px)' }}>课堂留白重点攻克工作台</h1>
+            <h1 style={{ fontSize: 'clamp(22px, 3.2vw, 28px)' }}>核心重点默写工作台</h1>
             <p style={{ fontSize: 14, color: 'var(--color-muted)' }}>
-              平等覆盖第 1–6 章全部 {stats.total} 条讲义留白与思考题；你补充的笔记已逐条专业审校并融入教材级标准答案，支持在线默写采分与记录板书。
+              均衡覆盖第 1–6 章全部 {stats.total} 条核心高频考点与思考题；补充笔记已按教材规范审校并融入标准答案，支持在线默写采分与自记要点。
             </p>
           </div>
 
@@ -310,7 +310,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
           </button>
         </div>
 
-        {/* 范围切换：默认全部讲义留白（平等覆盖全书），笔记已校对作为辅助筛选 */}
+        {/* 范围切换：默认全部核心重点（均衡覆盖全书），笔记已校对作为辅助筛选 */}
         <div
           className="scroll-pills"
           style={{
@@ -328,7 +328,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
             className={`btn btn-sm ${scopeMode === 'all' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setScopeMode('all')}
           >
-            <span>全部讲义留白（共 {stats.total} 条）</span>
+            <span>全部核心重点（共 {stats.total} 条）</span>
           </button>
           <button
             type="button"
@@ -452,13 +452,13 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
               className="input-field"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="搜索题干、采分关键词或 PDF 页码…"
+              placeholder="搜索题干、采分关键词或页码…"
               style={{ height: 36, paddingLeft: 32, paddingRight: searchText ? 30 : 12 }}
             />
             {searchText && (
               <button
                 type="button"
-                aria-label="清空留白搜索"
+                aria-label="清空重点搜索"
                 onClick={() => setSearchText('')}
                 style={{
                   position: 'absolute',
@@ -482,7 +482,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
         </div>
       </section>
 
-      {/* 留白条目列表 */}
+      {/* 重点问答条目列表 */}
       {filteredBlanks.length === 0 ? (
         <div
           className="card-canvas"
@@ -496,7 +496,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
           }}
         >
           <p style={{ fontSize: 16, fontWeight: 500, color: 'var(--color-ink)' }}>
-            当前筛选条件下暂无课堂留白条目
+            当前筛选条件下暂无核心重点条目
           </p>
           <button type="button" className="btn btn-secondary btn-sm" onClick={resetAllFilters}>
             重置全部筛选
@@ -568,7 +568,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                         blank.importance === 'core' ? 'badge-coral' : 'badge-amber'
                       }`}
                     >
-                      {blank.importance === 'core' ? '★ 核心必考留白' : '高频留白'}
+                      {blank.importance === 'core' ? '★ 核心必考' : '高频考点'}
                     </span>
                     <span className="badge badge-cream">
                       {BLANK_TYPE_LABELS[blank.blankType]}
@@ -584,14 +584,10 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                       style={{
                         fontSize: 12,
                         border: '1px solid var(--border-hairline)',
-                        maxWidth: '100%',
-                        wordBreak: 'break-word',
                       }}
                     >
                       <FileText size={12} />
-                      <span>
-                        {blank.sourcePdf} · 第 {blank.sourcePage} 页
-                      </span>
+                      <span>第 {blank.sourcePage} 页</span>
                     </span>
 
                     {record?.bestScorePct !== undefined && (
@@ -637,7 +633,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                   </div>
                 </div>
 
-                {/* 讲义上下文与留白题干 */}
+                {/* 考点背景与默写题干 */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {blank.contextBefore && (
                     <div
@@ -650,7 +646,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                         borderLeft: '2px solid var(--border-hairline)',
                       }}
                     >
-                      <strong>讲义上下文：</strong>
+                      <strong>考点背景：</strong>
                       <RichText text={blank.contextBefore} />
                     </div>
                   )}
@@ -950,7 +946,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                       }}
                     >
                       <PenLine size={14} color="var(--color-primary)" />
-                      <span>我的课堂手记（板书补充 / 口诀记忆，将同步写入考前 A4 小抄）</span>
+                      <span>我的复习手记（口诀记忆 / 易错提醒，将同步写入考前 A4 小抄）</span>
                     </label>
                     {savedToastId === blank.id && (
                       <span className="badge badge-success" style={{ fontSize: 11 }}>
@@ -972,7 +968,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                           [blank.id]: e.target.value,
                         }))
                       }
-                      placeholder="记录老师课上补充的口诀、例子或易混提醒…"
+                      placeholder="记录自己的记忆口诀、典型例题或易错提醒…"
                     />
                     <button
                       type="button"

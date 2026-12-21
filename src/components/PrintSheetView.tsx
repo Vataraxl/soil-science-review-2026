@@ -45,7 +45,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
               chapterNum: ch.number,
               kpTitle: kp.title,
               formula: kp.formula,
-              ref: `${kp.sourcePdf} P${kp.sourcePage}`,
+              ref: `第 ${kp.sourcePage} 页`,
             });
           }
           if (kp.table) {
@@ -53,7 +53,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
               chapterNum: ch.number,
               kpTitle: kp.title,
               table: kp.table,
-              ref: `${kp.sourcePdf} P${kp.sourcePage}`,
+              ref: `第 ${kp.sourcePage} 页`,
             });
           }
         }
@@ -163,7 +163,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
               checked={includeBlanks}
               onChange={(e) => setIncludeBlanks(e.target.checked)}
             />
-            <span>课堂留白重点 ({totalSelectedBlanks}条)</span>
+            <span>核心重点问答 ({totalSelectedBlanks}条)</span>
           </label>
 
           <label
@@ -180,7 +180,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
               checked={onlyUnmasteredBlanks}
               onChange={(e) => setOnlyUnmasteredBlanks(e.target.checked)}
             />
-            <span>仅导未掌握留白</span>
+            <span>仅导未掌握重点</span>
           </label>
 
           <label
@@ -378,7 +378,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
           </section>
         )}
 
-        {/* 一、课堂留白重点补全与课堂手记 */}
+        {/* 一、核心重点问答与个人笔记 */}
         {includeBlanks && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h3
@@ -388,7 +388,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
                 borderBottom: '1px solid var(--border-hairline)',
               }}
             >
-              一、课堂留白重点补全与考场关键词（共 {totalSelectedBlanks} 条）
+              一、核心重点问答与考场采分关键词（共 {totalSelectedBlanks} 条）
             </h3>
             {filteredData.chapters.map((ch) => {
               const blanks = ch.blanks.filter((b) =>
@@ -442,10 +442,10 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
                           >
                             <span style={{ fontWeight: 600, color: 'var(--color-ink)' }}>
                               {idx + 1}. {b.prompt}
-                              {b.isUserClassNote ? ' [已校对]' : ''}
+                              {b.isUserClassNote ? ' [高频]' : ''}
                             </span>
                             <span style={{ color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
-                              P{b.sourcePage}
+                              第 {b.sourcePage} 页
                             </span>
                           </div>
                           <div style={{ fontSize: 13, color: 'var(--color-body)' }}>
@@ -465,7 +465,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
                                 color: 'var(--color-body-strong)',
                               }}
                             >
-                              我的课堂手记：{rec.note}
+                              我的补充笔记：{rec.note}
                             </div>
                           )}
                         </div>

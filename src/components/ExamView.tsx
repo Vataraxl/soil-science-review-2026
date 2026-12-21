@@ -593,7 +593,7 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
           fontWeight: 600,
           cursor: 'pointer',
         }}
-        title={q.isBlankPoint ? '课堂留白考点' : undefined}
+        title={q.isBlankPoint ? '核心高频考点' : undefined}
       >
         {num}
         {q.isBlankPoint ? '★' : ''}
@@ -656,7 +656,7 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
             {q.isBlankPoint && (
               <span className="badge badge-coral-soft">
                 <Sparkles size={12} />
-                <span>课堂留白考点</span>
+                <span>核心高频考点</span>
               </span>
             )}
           </div>
@@ -1089,7 +1089,7 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
             )}
 
             <div style={{ fontSize: 13, color: 'var(--color-body)', lineHeight: 1.6 }}>
-              <strong>解析与讲义定位：</strong>
+              <strong>参考解析与考点定位：</strong>
               <RichText text={q.explanation} />
             </div>
           </div>
@@ -1489,7 +1489,7 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
             题型快速导航（点击题号跳转）
           </span>
           <span style={{ fontSize: 12, color: 'var(--color-muted)' }}>
-            带 ★ 标识为课堂留白高频考题
+            带 ★ 标识为核心高频必考题
           </span>
         </div>
 

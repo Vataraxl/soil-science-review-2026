@@ -123,7 +123,7 @@ export const Layout: React.FC<LayoutProps> = ({
               kind: 'kp',
               chapterId: ch.id,
               title: kp.title,
-              sub: `第${ch.number}章 · ${kp.sourcePdf} P${kp.sourcePage}`,
+              sub: `第${ch.number}章 · 第 ${kp.sourcePage} 页`,
             });
           }
           if (hits.length >= 6) break;
@@ -144,7 +144,7 @@ export const Layout: React.FC<LayoutProps> = ({
           kind: 'blank',
           chapterId: blank.chapterId,
           title: blank.prompt,
-          sub: `课堂留白 · ${blank.sourcePdf} P${blank.sourcePage}`,
+          sub: `重点问答 · 第 ${blank.sourcePage} 页`,
           blankId: blank.id,
         });
       }
@@ -164,7 +164,7 @@ export const Layout: React.FC<LayoutProps> = ({
     { id: 'atlas', label: '知识图谱', icon: <BookOpen size={17} /> },
     {
       id: 'blanks',
-      label: '课堂留白重点',
+      label: '核心重点问答',
       icon: <Sparkles size={17} />,
       badge: `${stats.masteredBlanks}/${stats.totalBlanks}`,
       badgeTone: 'coral',
@@ -402,7 +402,7 @@ export const Layout: React.FC<LayoutProps> = ({
               padding: '6px 10px 8px',
             }}
           >
-            六章讲义直达（16份PDF）
+            六章体系直达
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {allChapters.map((ch) => {
@@ -527,7 +527,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="检索知识点、留白、公式或关键词…"
+                placeholder="检索知识点、重点问答、公式或关键词…"
                 style={{ paddingLeft: 36, paddingRight: searchInput ? 34 : 12, height: 38 }}
               />
               {searchInput && (
@@ -633,7 +633,7 @@ export const Layout: React.FC<LayoutProps> = ({
                           }`}
                           style={{ fontSize: 10, padding: '1px 6px' }}
                         >
-                          {hit.kind === 'blank' ? '留白' : '图谱'}
+                          {hit.kind === 'blank' ? '重点' : '图谱'}
                         </span>
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {hit.title}
@@ -658,7 +658,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 alignItems: 'center',
                 gap: 8,
               }}
-              title="综合掌握率（知识点 + 课堂留白）"
+              title="综合掌握率（知识点 + 核心重点问答）"
             >
               <span
                 style={{
@@ -671,7 +671,7 @@ export const Layout: React.FC<LayoutProps> = ({
               />
               <span>复习进度 {stats.overallPct}%</span>
               <span style={{ color: 'var(--color-muted)', fontSize: 12 }}>
-                留白 {stats.masteredBlanks}/{stats.totalBlanks}
+                重点 {stats.masteredBlanks}/{stats.totalBlanks}
               </span>
             </div>
 
@@ -707,7 +707,7 @@ export const Layout: React.FC<LayoutProps> = ({
           },
           {
             key: 'blanks',
-            label: '课堂重点',
+            label: '核心重点',
             icon: <Sparkles size={18} />,
             badge: stats.userNotesCount > 0 ? stats.userNotesCount : stats.totalBlanks,
             active: activeTab === 'blanks',

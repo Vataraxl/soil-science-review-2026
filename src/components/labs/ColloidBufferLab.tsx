@@ -161,7 +161,7 @@ const MINERAL_QUIZ: MineralQuizItem[] = [
     id: 'mq-6',
     prompt: '在我国东北黑钙土以及华北褐土、栗钙土和西北灰钙土中含量较多',
     answer: 'montmorillonite',
-    explanation: '第三章1 P6 原文：蒙脱石主要分布在东北黑钙土和华北褐色土、栗钙土、西北灰钙土中。',
+    explanation: '蒙脱石主要分布在东北黑钙土和华北褐色土、栗钙土、西北灰钙土中。',
   },
   {
     id: 'mq-7',
@@ -404,7 +404,7 @@ export const ColloidBufferLab: React.FC = () => {
               <Layers size={16} color="var(--color-primary)" />
               <h4 style={{ fontSize: '15px', fontWeight: 600 }}>子卡 A · 土壤胶体微粒双电层构造交互解剖图</h4>
             </div>
-            <span className="badge badge-cream">第三章1 P1 原图精解</span>
+            <span className="badge badge-cream">第三章 · 矢量结构精解</span>
           </div>
 
           {/* 解剖图与详表自适应网格 */}
@@ -1313,7 +1313,7 @@ export const ColloidBufferLab: React.FC = () => {
               {chargeStats.mechanism}
             </p>
             <div style={{ fontSize: '12px', color: 'var(--color-primary-active)', marginTop: '2px' }}>
-              记忆关键（第三章1 P7 留白）：土壤胶体一般带<strong>负电</strong>的四大原因——同晶置换、表面羟基/羧基解离、晶格断键、吸附阴离子；CEC 测定时标准条件为 <strong>pH = 7</strong>。
+              记忆关键（第三章 核心考点）：土壤胶体一般带<strong>负电</strong>的四大原因——同晶置换、表面羟基/羧基解离、晶格断键、吸附阴离子；CEC 测定时标准条件为 <strong>pH = 7</strong>。
             </div>
           </div>
         </div>
@@ -1458,7 +1458,7 @@ export const ColloidBufferLab: React.FC = () => {
           >
             <div style={{ fontWeight: 600, marginBottom: '4px' }}>
               {correctCount === 7
-                ? '全对满分！精准掌握第三章1 P8 阳离子凝聚力序列表！'
+                ? '全对满分！精准掌握阳离子凝聚力序列表！'
                 : `当前命中 ${correctCount}/7 项。正确顺序：Fe³⁺ > Al³⁺ > Ca²⁺ > Mg²⁺ > NH₄⁺ > K⁺ > Na⁺`}
             </div>
             <div style={{ color: 'var(--color-on-dark-soft)', lineHeight: 1.55 }}>
@@ -1479,7 +1479,7 @@ export const ColloidBufferLab: React.FC = () => {
         <div className="card-cream" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <HelpCircle size={17} color="var(--color-primary)" />
-            <h4 style={{ fontSize: '15px', fontWeight: 600 }}>讲义经典思辨（第三章3 P5）</h4>
+            <h4 style={{ fontSize: '15px', fontWeight: 600 }}>缓冲性经典思辨（第三章 核心考点）</h4>
           </div>
           <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--color-ink)' }}>
             “北方土壤比南方土壤的缓冲性强，这句话正确吗？为什么？”
@@ -1504,7 +1504,7 @@ export const ColloidBufferLab: React.FC = () => {
         <div className="card-canvas" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={17} color="var(--color-success-deep)" />
-            <h4 style={{ fontSize: '15px', fontWeight: 600 }}>酸碱性土壤化学改良对比（第三章3 P4 · 重点 24/25）</h4>
+            <h4 style={{ fontSize: '15px', fontWeight: 600 }}>酸碱性土壤化学改良对比（核心重点 #24/#25）</h4>
           </div>
           <div
             style={{

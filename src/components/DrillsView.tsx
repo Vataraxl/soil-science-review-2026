@@ -728,7 +728,7 @@ export const DrillsView: React.FC<DrillsViewProps> = ({ progress, onRecordMistak
               </div>
 
               <div style={{ fontSize: 14, color: 'var(--color-body-strong)', lineHeight: 1.65 }}>
-                <strong>讲义依据与解析：</strong>
+                <strong>核心依据与解析：</strong>
                 <RichText text={currentItem.explanation} />
               </div>
             </div>

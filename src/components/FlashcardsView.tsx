@@ -24,7 +24,7 @@ export interface FlashcardsViewProps {
 type CategoryFilter = 'all' | FlashcardItem['category'];
 
 const CATEGORY_LABELS: Record<FlashcardItem['category'], string> = {
-  blank: '📝 课堂留白',
+  blank: '📝 核心重点',
   concept: '概念名解',
   formula: '核心公式',
   comparison: '易混对比',
@@ -81,7 +81,7 @@ const RATING_OPTIONS: Array<{
 /**
  * SM-2 间隔记忆闪卡工作台：
  * 1. 实时统计今日到期复习、未学新卡与已掌握数量；
- * 2. 支持章节与分类筛选（含「仅课堂留白」专题）；
+ * 2. 支持章节与分类筛选（含「核心重点」专题）；
  * 3. 提供专注抽卡模式（空格翻面 + 1-4 快捷键评分）与卡片平铺浏览模式。
  */
 export const FlashcardsView: React.FC<FlashcardsViewProps> = ({ progress, onRateCard }) => {
@@ -327,7 +327,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({ progress, onRate
               <span>SM-2 间隔重复算法</span>
             </span>
             <h1 style={{ fontSize: 'clamp(22px, 3.2vw, 28px)', color: 'var(--color-on-dark)', marginTop: 8 }}>
-              高频概念与课堂留白记忆闪卡
+              核心概念与高频考点记忆闪卡
             </h1>
             <p style={{ fontSize: 13, color: 'var(--color-on-dark-soft)', marginTop: 4 }}>
               支持空格键翻面与 1–4 数字键极速评分，系统自动规划下次最佳复习时间。
