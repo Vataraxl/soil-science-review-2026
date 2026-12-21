@@ -1,0 +1,644 @@
+/* 全局编辑风排版、基础交互组件与离线打印样式 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 展示型标题：严格保持 400 字重与微负字距 */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h3,
+h4,
+.font-title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button,
+[role='button'],
+a,
+.btn,
+.tab-pill,
+.rich-cloze-pill {
+  touch-action: manipulation;
+}
+
+/* 按钮体系 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-caption);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-active);
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-primary-disabled);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--bg-canvas);
+  color: var(--color-ink);
+  border-color: var(--border-hairline);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-soft);
+}
+
+.btn-soft {
+  background-color: var(--bg-surface-card);
+  color: var(--color-ink);
+  border-color: transparent;
+}
+
+.btn-soft:hover:not(:disabled) {
+  background-color: var(--bg-surface-cream-strong);
+}
+
+.btn-dark {
+  background-color: var(--bg-surface-dark-elevated);
+  color: var(--color-on-dark);
+  border-color: var(--border-dark);
+}
+
+.btn-dark:hover:not(:disabled) {
+  background-color: var(--bg-surface-dark);
+}
+
+.btn-icon-circle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--border-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-icon-circle:hover {
+  background-color: var(--bg-surface-soft);
+}
+
+/* 输入框 */
+.input-field,
+.textarea-field,
+.select-field {
+  width: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-field,
+.select-field {
+  height: 40px;
+}
+
+.input-field:focus,
+.textarea-field:focus,
+.select-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+/* 卡片层级 */
+.card-canvas {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.card-cream {
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--border-hairline-soft);
+  border-radius: var(--radius-lg);
+}
+
+.card-soft {
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-hairline-soft);
+  border-radius: var(--radius-lg);
+}
+
+.card-dark {
+  background-color: var(--bg-surface-dark);
+  color: var(--color-on-dark);
+  border-radius: var(--radius-lg);
+}
+
+.card-coral {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-lg);
+}
+
+/* 徽章与标签 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.badge-cream {
+  background-color: var(--bg-surface-card);
+  color: var(--color-ink);
+}
+
+.badge-coral {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.badge-coral-soft {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-active);
+}
+
+.badge-teal {
+  background-color: var(--color-accent-teal-soft);
+  color: #216b5d;
+}
+
+.badge-amber {
+  background-color: var(--color-accent-amber-soft);
+  color: #875516;
+}
+
+.badge-success {
+  background-color: var(--color-success-soft);
+  color: var(--color-success-deep);
+}
+
+.badge-error {
+  background-color: var(--color-error-soft);
+  color: var(--color-error-deep);
+}
+
+/* 选项卡与筛选胶囊 */
+.tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tab-pill:hover {
+  background-color: var(--bg-surface-soft);
+  color: var(--color-ink);
+}
+
+.tab-pill.active {
+  background-color: var(--bg-surface-card);
+  color: var(--color-ink);
+  border-color: var(--border-hairline);
+}
+
+/* 数据对比表格 */
+.soil-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+}
+
+.soil-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-sm);
+  text-align: left;
+}
+
+.soil-table th {
+  background-color: var(--bg-surface-soft);
+  color: var(--color-ink);
+  font-weight: 500;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.soil-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline-soft);
+  color: var(--color-body);
+  vertical-align: top;
+}
+
+.soil-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 富文本术语高亮与一键挖空胶囊 */
+.rich-term {
+  font-weight: 600;
+  color: var(--color-ink);
+  background: linear-gradient(180deg, transparent 62%, rgba(204, 120, 92, 0.22) 62%);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.rich-cloze-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 10px;
+  margin: 0 3px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92em;
+  font-weight: 500;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: all var(--transition-fast);
+  border: 1px dashed var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-active);
+  user-select: none;
+}
+
+.rich-cloze-pill:hover {
+  background-color: rgba(204, 120, 92, 0.22);
+}
+
+.rich-cloze-pill.revealed {
+  border-style: solid;
+  border-color: rgba(93, 184, 114, 0.55);
+  background-color: var(--color-success-soft);
+  color: var(--color-success-deep);
+  user-select: text;
+}
+
+.chem-formula {
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.chem-formula sub,
+.chem-formula sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.chem-formula sup {
+  top: -0.45em;
+}
+
+.chem-formula sub {
+  bottom: -0.22em;
+}
+
+/* 公式深色展窗 */
+.formula-panel {
+  background-color: var(--bg-surface-dark);
+  color: var(--color-on-dark);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+}
+
+.formula-panel .formula-expr {
+  font-size: 15px;
+  color: var(--color-accent-amber);
+  background-color: var(--bg-surface-dark-soft);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark);
+  margin: 8px 0;
+  overflow-x: auto;
+}
+
+/* 主应用壳层布局 */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+}
+
+.app-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  background-color: var(--bg-surface-soft);
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  height: 64px;
+  background-color: rgba(250, 249, 245, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
+}
+
+.mobile-only-btn {
+  display: none;
+}
+
+/* 移动端实用响应类 */
+.scroll-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* 响应式折叠 */
+@media (max-width: 960px) {
+  .mobile-only-btn {
+    display: inline-flex;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: 4px 0 24px rgba(20, 20, 19, 0.14);
+  }
+
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .app-topbar {
+    padding: 0 16px;
+  }
+
+  .app-content {
+    padding: 20px 16px 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-topbar {
+    height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .app-content {
+    padding: 14px 12px calc(82px + env(safe-area-inset-bottom));
+  }
+
+  .input-field,
+  .textarea-field,
+  .select-field {
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 40px;
+  }
+
+  .soil-table th,
+  .soil-table td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .scroll-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .scroll-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-pills > * {
+    flex-shrink: 0;
+  }
+
+  .mobile-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .mobile-card-pad {
+    padding: 16px !important;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 28;
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: rgba(250, 249, 245, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-hairline);
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* 考前 A4 救命小抄打印样式 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+
+  .app-sidebar,
+  .app-topbar,
+  .mobile-bottom-nav,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell,
+  .app-main,
+  .app-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-sheet-page {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-card,
+  .card-canvas,
+  .card-cream,
+  .card-soft {
+    background: #ffffff !important;
+    border: 1px solid #d1ccc4 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .formula-panel {
+    background: #f5f5f5 !important;
+    color: #111111 !important;
+    border: 1px solid #cccccc !important;
+  }
+
+  .formula-panel .formula-expr {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+  }
+
+  .print-section-break {
+    break-before: auto;
+  }
+}
