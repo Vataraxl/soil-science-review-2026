@@ -130,7 +130,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
     return map;
   }, []);
 
-  // 响应外部「我的课堂原版重点」直达参数变化
+  // 响应外部「笔记已校对」筛选直达参数变化
   useEffect(() => {
     if (initialOnlyUserNotes !== undefined) {
       setScopeMode(initialOnlyUserNotes ? 'userNotes' : 'all');
@@ -165,7 +165,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
     }
   }, [initialBlankId, initialOnlyUserNotes]);
 
-  // 课堂原版重点列表（按 classNoteIndex 1→29 升序）
+  // 笔记已校对条目列表（按 classNoteIndex 升序）
   const userClassNoteBlanks = useMemo(
     () =>
       allBlanks
@@ -285,18 +285,18 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                 <span>讲义高频留白攻克</span>
               </span>
               <span className="badge badge-cream">
-                留白已掌握 {stats.mastered} / {stats.total} 条
-              </span>
-              <span className="badge badge-amber">
-                课堂重点 {stats.userNotesMastered} / {stats.userNotesTotal} 条
+                全书留白已掌握 {stats.mastered} / {stats.total} 条
               </span>
               <span className="badge badge-teal">
+                笔记已校对 {stats.userNotesMastered} / {stats.userNotesTotal} 条
+              </span>
+              <span className="badge badge-amber">
                 已实练 {stats.practiced} 条 · 核心必考 {stats.coreCount} 条
               </span>
             </div>
             <h1 style={{ fontSize: 'clamp(22px, 3.2vw, 28px)' }}>课堂留白重点攻克工作台</h1>
             <p style={{ fontSize: 14, color: 'var(--color-muted)' }}>
-              覆盖老师课堂原版 29 条重点与全书讲义留白。支持一键切换“我的课堂原版重点”，在线默写采分并记录课堂板书。
+              平等覆盖第 1–6 章全部 {stats.total} 条讲义留白与思考题；你补充的笔记已逐条专业审校并融入教材级标准答案，支持在线默写采分与记录板书。
             </p>
           </div>
 
@@ -310,7 +310,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
           </button>
         </div>
 
-        {/* 范围切换：我的课堂原版重点 vs 全部讲义留白 */}
+        {/* 范围切换：默认全部讲义留白（平等覆盖全书），笔记已校对作为辅助筛选 */}
         <div
           className="scroll-pills"
           style={{
@@ -325,17 +325,17 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
         >
           <button
             type="button"
-            className={`btn btn-sm ${scopeMode === 'userNotes' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setScopeMode('userNotes')}
-          >
-            <span>⭐ 我的课堂原版重点（共 {stats.userNotesTotal} 条）</span>
-          </button>
-          <button
-            type="button"
             className={`btn btn-sm ${scopeMode === 'all' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setScopeMode('all')}
           >
             <span>全部讲义留白（共 {stats.total} 条）</span>
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${scopeMode === 'userNotes' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setScopeMode('userNotes')}
+          >
+            <span>笔记已校对（{stats.userNotesTotal} 条）</span>
           </button>
         </div>
 
@@ -554,13 +554,13 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                       <span
                         className="badge"
                         style={{
-                          backgroundColor: 'var(--color-accent-amber-soft)',
-                          color: '#875516',
-                          border: '1px solid rgba(232, 165, 90, 0.7)',
-                          fontWeight: 600,
+                          backgroundColor: 'var(--color-accent-teal-soft)',
+                          color: '#216b5d',
+                          border: '1px solid rgba(93, 184, 166, 0.5)',
+                          fontWeight: 500,
                         }}
                       >
-                        ⭐ 课堂重点 #{blank.classNoteIndex ?? idx + 1}
+                        笔记已校对
                       </span>
                     )}
                     <span
@@ -852,7 +852,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                   )}
                 </div>
 
-                {/* 交互 ②：老师课堂原话 + 权威补全答案（支持 RichText 再挖空） */}
+                {/* 交互 ②：教材审校标准答案（支持 RichText 再挖空） */}
                 {isAnswerOpen && (
                   <div
                     style={{
@@ -865,41 +865,6 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                       gap: 10,
                     }}
                   >
-                    {blank.teacherNote && (
-                      <div
-                        style={{
-                          padding: '12px 14px',
-                          borderRadius: 'var(--radius-md)',
-                          backgroundColor: 'var(--color-accent-amber-soft)',
-                          border: '1.5px solid rgba(232, 165, 90, 0.72)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: 4,
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontSize: 12,
-                            fontWeight: 700,
-                            color: '#875516',
-                          }}
-                        >
-                          📌 老师课堂原话
-                          {blank.classNoteIndex ? `（重点 #${blank.classNoteIndex}）` : ''}
-                        </span>
-                        <div
-                          style={{
-                            fontSize: 15,
-                            fontWeight: 600,
-                            color: 'var(--color-ink)',
-                            lineHeight: 1.65,
-                          }}
-                        >
-                          <RichText text={blank.teacherNote} />
-                        </div>
-                      </div>
-                    )}
-
                     <div
                       style={{
                         display: 'flex',
@@ -916,7 +881,7 @@ export const BlanksStudioView: React.FC<BlanksStudioViewProps> = ({
                           color: 'var(--color-primary-active)',
                         }}
                       >
-                        {blank.teacherNote ? '教材权威拓展与采分解析' : '权威讲义补全答案'}
+                        教材审校标准答案（可直接背诵）
                       </span>
 
                       <button

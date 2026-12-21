@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { CheckSquare, Printer, Square } from 'lucide-react';
-import { allBlanks, allChapters } from '../data';
+import { allChapters } from '../data';
 import { ChapterId, KnowledgeFormula, KnowledgeTable, UserProgressState } from '../types/soil';
 import RichText from './RichText';
 
@@ -18,7 +18,6 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
     'ch6',
   ]);
   const [includeBlanks, setIncludeBlanks] = useState(true);
-  const [includeUserNotes, setIncludeUserNotes] = useState(true);
   const [includeRemedial, setIncludeRemedial] = useState(true);
   const [includeFormulas, setIncludeFormulas] = useState(true);
   const [includeTables, setIncludeTables] = useState(true);
@@ -65,11 +64,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
       .filter((m) => selectedChapters.includes(m.chapterId))
       .sort((a, b) => b.wrongCount - a.wrongCount);
 
-    const userClassNotes = allBlanks
-      .filter((b) => b.isUserClassNote && selectedChapters.includes(b.chapterId))
-      .sort((a, b) => (a.classNoteIndex ?? 999) - (b.classNoteIndex ?? 999));
-
-    return { chapters, formulas, tables, mistakes, userClassNotes };
+    return { chapters, formulas, tables, mistakes };
   }, [selectedChapters, progress.mistakes]);
 
   const totalSelectedBlanks = filteredData.chapters.reduce(
@@ -137,23 +132,6 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
 
         {/* 内容区块勾选 */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <label
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              fontSize: 13,
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="checkbox"
-              checked={includeUserNotes}
-              onChange={(e) => setIncludeUserNotes(e.target.checked)}
-            />
-            <span>课堂原版重点 ({filteredData.userClassNotes.length}条)</span>
-          </label>
-
           <label
             style={{
               display: 'inline-flex',
@@ -291,59 +269,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
           </div>
         </header>
 
-        {/* 零、课堂原版重点速览 & 期中薄弱点急救速查 */}
-        {includeUserNotes && filteredData.userClassNotes.length > 0 && (
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <h3
-              style={{
-                fontSize: 16,
-                paddingBottom: 6,
-                borderBottom: '1px solid var(--border-hairline)',
-              }}
-            >
-              ⭐ 课堂原版重点 {filteredData.userClassNotes.length} 条速览
-            </h3>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                gap: 8,
-              }}
-            >
-              {filteredData.userClassNotes.map((b) => (
-                <div
-                  key={b.id}
-                  className="print-card"
-                  style={{
-                    border: '1px solid var(--border-hairline)',
-                    borderRadius: 'var(--radius-sm)',
-                    padding: '8px 10px',
-                    backgroundColor: 'var(--bg-surface-soft)',
-                    fontSize: 12,
-                    lineHeight: 1.5,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontWeight: 700,
-                      color: 'var(--color-primary-active)',
-                      marginRight: 6,
-                    }}
-                  >
-                    #{b.classNoteIndex ?? '-'}
-                  </span>
-                  <span style={{ color: 'var(--color-ink)' }}>
-                    {b.teacherNote || b.standardAnswer.replace(/\*\*/g, '')}
-                  </span>
-                  <span style={{ color: 'var(--color-muted)', fontSize: 11, marginLeft: 6 }}>
-                    ({b.sourcePdf.replace(/\.pdf$/i, '')} P{b.sourcePage})
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
+        {/* 期中薄弱点急救速查 */}
         {includeRemedial && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <h3
@@ -516,6 +442,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({ progress }) => {
                           >
                             <span style={{ fontWeight: 600, color: 'var(--color-ink)' }}>
                               {idx + 1}. {b.prompt}
+                              {b.isUserClassNote ? ' [已校对]' : ''}
                             </span>
                             <span style={{ color: 'var(--color-muted)', whiteSpace: 'nowrap' }}>
                               P{b.sourcePage}

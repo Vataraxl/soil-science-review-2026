@@ -471,13 +471,12 @@ export const ch3Data: ChapterData = {
       prompt: '请补充第 6 页“同晶置换：”处的完整定义，并结合讲义规律说明土壤胶体为何多带负电荷。',
       contextBefore: '同晶置换：\n（讲义留白，随后列出“土壤中同晶置换的规律”1~3条）',
       standardAnswer:
-        '**同晶置换**（同晶代换）是指在层状硅酸盐矿物结晶过程中，矿物的**中心离子**被**电性相同**或相近、**离子半径接近**的其他离子替换，而**晶格保持不变**的现象。在土壤中主要表现为**高价阳离子被低价阳离子替代**（如四面体中 Si4+ 被 Al3+ 替代、八面体中 Al3+ 被 Mg2+ 替代），因而产生不随环境改变的**永久负电荷**，多见于 **2:1 型黏土矿物**（如蒙脱石）。',
-      keywords: ['中心离子', '电性相同', '半径接近', '晶格保持不变', '永久负电荷'],
-      examTip: '名词解释必考：抓住“中心离子被电性相同、半径接近离子替换 + 晶格保持不变 + 高价被低价替代产生永久负电荷”。',
+        '**同晶置换**（同晶代换）是指在层状硅酸盐矿物结晶过程中，组成四面体或八面体的**中心阳离子**被电性相同或相近（主要是**高价阳离子被低价阳离子替代**，如四面体中 Si4+ 被 Al3+ 替代、八面体中 Al3+ 被 Mg2+ 替代）、**离子半径接近**的其他离子替换，而**晶格结构保持不变**的现象。它是 **2:1 型黏土矿物**（如蒙脱石）产生不随 pH 改变的**永久负电荷**的主要原因。',
+      keywords: ['中心阳离子', '离子半径接近', '晶格保持不变', '高价被低价替代', '永久负电荷'],
+      examTip: '名词解释必考：抓住“中心阳离子被电性/半径接近离子替换 + 晶格保持不变 + 高价被低价替代产生永久负电荷”。',
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 2,
-      teacherNote: '同晶置换：矿物的中心离子被电性相同，半径接近的离子替换，而晶格保持不变的现象',
     },
     {
       id: 'ch3-blank-2',
@@ -510,7 +509,6 @@ export const ch3Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 13,
-      teacherNote: '阳离子交换作用的主要特征：可逆性，等当量性（离子与离子的交换有当量关系），质量作用定律',
     },
     {
       id: 'ch3-blank-13',
@@ -528,7 +526,6 @@ export const ch3Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 14,
-      teacherNote: 'H离子为什么阳离子交换能力较强：水化半径很小，运动能力强，容易靠近胶核',
     },
     {
       id: 'ch3-blank-4',
@@ -540,13 +537,12 @@ export const ch3Data: ChapterData = {
       prompt: '请补全第 2 页“（三）土壤阳离子交换量（CEC）”下第一条箭头处的概念定义、测定条件及常用单位。',
       contextBefore: '（三）土壤阳离子交换量（CEC）\n➢ [此处留白]\n➢ 土壤 CEC 是土壤非常重要的性质，直接反映土壤的保肥、供肥和缓冲性能。',
       standardAnswer:
-        '**土壤阳离子交换量（CEC）**是指在 **pH为7** 的条件下，**每kg土壤胶粒**（或每千克干土）所能吸附的全部**交换性阳离子**的总量，常用单位为 **cmol(+)/kg**。它是衡量土壤**保肥、供肥与酸碱缓冲性能**的核心综合指标（>20 保肥力强，10~20 中等，<10 弱）。',
-      keywords: ['pH为7', '每kg土壤胶粒', '交换性阳离子', 'cmol(+)/kg', '保肥'],
-      examTip: '名词解释必须写全“pH为7时”、“每kg土壤胶粒（干土）”及“交换性阳离子总量”，单位 cmol(+)/kg 不要漏写 (+)。',
+        '**土壤阳离子交换量（CEC）**是指在规定 pH 条件（通常以 **pH = 7** 为标准）下，**每千克干土（土壤胶粒）**所能吸附的全部**交换性阳离子**的总量，常用单位为 **cmol(+)/kg**。它是衡量土壤**保肥、供肥与酸碱缓冲性能**的核心综合指标（>20 保肥力强，10~20 中等，<10 弱）。',
+      keywords: ['pH = 7', '每千克干土', '交换性阳离子', 'cmol(+)/kg', '保肥'],
+      examTip: '名词解释必须写全“通常在 pH = 7 条件下”、“每千克干土（土壤胶粒）”及“交换性阳离子总量”，单位 cmol(+)/kg 不要漏写 (+)。',
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 15,
-      teacherNote: 'CEC：以pH为7时，每kg土壤胶粒能吸附交换性阳离子的总量',
     },
     {
       id: 'ch3-blank-14',
@@ -564,7 +560,6 @@ export const ch3Data: ChapterData = {
       importance: 'high',
       isUserClassNote: true,
       classNoteIndex: 16,
-      teacherNote: '土壤质地粗的矿质土壤，胶体数量小，阳离子交换数量少',
     },
     {
       id: 'ch3-blank-15',
@@ -582,7 +577,6 @@ export const ch3Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 17,
-      teacherNote: '有机含量高的土壤CEC大于无机物含量高的；2:1型高于1:1型',
     },
     {
       id: 'ch3-blank-16',
@@ -600,7 +594,6 @@ export const ch3Data: ChapterData = {
       importance: 'high',
       isUserClassNote: true,
       classNoteIndex: 18,
-      teacherNote: '粘土矿物影响CEC因素：比表面积，所带电荷数量',
     },
     {
       id: 'ch3-blank-17',
@@ -618,7 +611,6 @@ export const ch3Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 19,
-      teacherNote: '土壤pH增加，土壤可变负电荷增加，CEC上升',
     },
     {
       id: 'ch3-blank-5',
@@ -675,13 +667,12 @@ export const ch3Data: ChapterData = {
       prompt: '对比砂土与壤土/黏土施肥后肥效发挥快慢的区别，并从 CEC 与保肥缓释角度说明原因。',
       contextBefore: '（1）离子饱和度：砂质土和黏质土肥效哪个快？为什么？',
       standardAnswer:
-        '**砂土肥效快，壤土（及黏土）肥效慢**。原因在于砂土 CEC 小、胶体吸附少，施肥后离子饱和度迅速升高且大多保留于溶液或松散扩散层中，能快速释放见效（但保肥差、易淋失、后劲不足，应少量多次）；而**壤土/黏土**胶体含量与 CEC 高，大量养分被胶体吸附保蓄并缓慢释放缓冲供给，故**肥效慢而持久耐肥**。',
-      keywords: ['砂土肥效快', '壤土肥效慢', 'CEC', '保肥性', '缓释'],
-      examTip: '生产指导口诀：“砂土发小苗不发老苗（肥效快、易淋失），黏/壤土发老苗不发小苗（肥效慢、后劲足）”。',
+        '**砂土**因胶体数量少、CEC 低、保肥差，施肥后离子饱和度迅速升高且养分多停留在溶液或松散扩散层中，故**肥效快而不持久**、易淋失（“发小苗不发老苗”，生产上宜少量多次追肥）；**壤土与黏土**胶体含量与 CEC 较高，能吸附保蓄大量养分并缓慢释放缓冲供给，故**肥效稳而持久**（耐肥后劲足）。',
+      keywords: ['砂土肥效快而不持久', '壤土肥效稳而持久', 'CEC', '保肥性', '少量多次'],
+      examTip: '生产指导口诀：“砂土发小苗不发老苗（肥效快、易淋失），黏/壤土发老苗不发小苗（肥效稳、后劲足）”。',
       importance: 'high',
       isUserClassNote: true,
       classNoteIndex: 20,
-      teacherNote: '砂土肥效快，壤土肥效慢',
     },
     {
       id: 'ch3-blank-19',
@@ -693,13 +684,12 @@ export const ch3Data: ChapterData = {
       prompt: '简述“互补离子的作用”机理：当其他阳离子优先被土壤胶体吸附时如何影响 Ca2+ 的吸附与释放有效度？',
       contextBefore: '（2）互补离子：与指定离子共存的其它阳离子',
       standardAnswer:
-        '**互补离子的作用**：当共存的强吸附力**阳离子被土壤胶体优先吸附**并占据表面点位时，会通过竞争抑制**减少 Ca2+ 被胶体的吸附**，使更多 Ca2+ 滞留在土壤溶液中游离态或易交换态，从而显著提高 Ca2+ 对植物根系的释放有效度（例如 H+ 比 Na+ 更强地竞争吸附，因此 40%Ca+60%H 组小麦吸钙最多）。',
-      keywords: ['互补离子', '被胶体吸附', '减少Ca离子被胶体的吸附', '竞争吸附', '有效度'],
-      examTip: '记住因果逻辑：强互补离子抢占胶体位点 → 减少目标离子(Ca2+)被胶体束缚 → 目标离子在溶液中更自由有效。',
+        '**互补离子效应**是指多种阳离子共存于胶体表面时相互影响的作用机制：吸附能力更强的互补离子（如 H+、Al3+、Ca2+）会**优先牢固占据胶体吸附点位**，通过竞争抑制**减少其他阳离子被胶体吸附的比例**，从而使吸附力相对较弱的养分阳离子（如 Ca2+、K+、NH4+、Mg2+）**更易解吸进入土壤溶液**，提高其植物有效度（同时亦会增加其淋失风险）。例如 40% Ca2+ + 60% H+ 组小麦吸钙量显著高于 60% Na+ 组。',
+      keywords: ['互补离子效应', '优先占据吸附点位', '竞争抑制', '解吸进入溶液', '有效度'],
+      examTip: '因果链口诀：“互补离子抱胶体越紧 → 减少目标离子被胶体束缚 → 目标离子在溶液中更易被根系吸收（但也易淋失）”。',
       importance: 'high',
       isUserClassNote: true,
       classNoteIndex: 21,
-      teacherNote: '互补离子的作用：如阳离子被胶体吸附，减少Ca离子被胶体的吸附',
     },
     {
       id: 'ch3-blank-8',
@@ -717,7 +707,6 @@ export const ch3Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 22,
-      teacherNote: '土壤酸性类型：土壤酸性根据氢离子存在方式，按其为溶液态或胶体吸附态分为活性酸和潜性酸，潜性酸又可分为交换性酸和水解性酸',
     },
     {
       id: 'ch3-blank-9',
@@ -735,7 +724,6 @@ export const ch3Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 23,
-      teacherNote: '土壤碱化度ESP：土壤胶体吸附的交换性钠离子占CEC的百分率',
     },
     {
       id: 'ch3-blank-10',
@@ -747,13 +735,12 @@ export const ch3Data: ChapterData = {
       prompt: '请补全第 3 页底部“（八）土壤酸碱性的调节 / 酸碱性土壤的化学改良 / 酸性土：”留白的核心改良物质与原理。',
       contextBefore: '（八）土壤酸碱性的调节\n酸碱性土壤的化学改良\n酸性土：',
       standardAnswer:
-        '**酸性土的化学改良**主要施用**生石灰（CaO）**或熟石灰 Ca(OH)2、石灰石粉 CaCO3 等钙质碱性物质：溶解产生的 **Ca2+ 离子取代土壤胶体吸附的交换性致酸离子**（H+ 与 Al3+），同时使活性 Al3+ 沉淀为 Al(OH)3↓、中和 H+，从而**减少潜在酸性**并显著**提高盐基饱和度**与土壤 pH。',
-      keywords: ['CaO', '生石灰', 'Ca离子取代', '交换性致酸离子', '减少潜在酸性', '提高盐基饱和度'],
-      examTip: '记住改良目的三连击：Ca2+ 代换致酸离子 → 降潜性酸/消铝毒 → 提盐基饱和度。',
+        '**酸性土的化学改良**主要施用**生石灰（CaO）**、熟石灰 Ca(OH)2 或石灰石粉 CaCO3 等钙质碱性改良剂：溶解产生的 **Ca2+ 离子取代土壤胶体吸附的交换性致酸离子**（H+ 与 Al3+），同时使活性 Al3+ 沉淀为 Al(OH)3↓、中和 H+，从而**减少潜在酸性**并显著**提高盐基饱和度**与土壤 pH。',
+      keywords: ['CaO', '生石灰', 'Ca2+取代', '交换性致酸离子', '减少潜在酸性', '提高盐基饱和度'],
+      examTip: '生石灰化学式严格写作 **CaO**；改良三连击：Ca2+ 代换致酸离子 → 降潜性酸/消铝毒 → 提盐基饱和度。',
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 24,
-      teacherNote: '酸性土的化学改良：Cao，Ca离子取代胶体的交换性致酸离子，减少潜在酸性，提高盐基饱和度',
     },
     {
       id: 'ch3-blank-20',
@@ -765,13 +752,12 @@ export const ch3Data: ChapterData = {
       prompt: '请阐述第 4 页“碱性土：”化学改良常用改良剂及降碱脱钠原理。',
       contextBefore: '碱性土：\n土壤胶体·2Na+ + CaSO4 ⇌ 土壤胶体·Ca2+ + Na2SO4',
       standardAnswer:
-        '**碱性土的化学改良**主要施用**石膏（CaSO4）**：溶解出的 **Ca2+ 离子取代土壤胶体上吸附的 Na+ 离子**，并与碳酸钠反应生成难溶 CaCO3；所**产生的易溶性中性钠盐（Na2SO4）随灌溉水淋洗排出土体**，从而降低土壤碱化度（ESP）和 pH，使分散胶体重新凝聚形成良好结构。',
-      keywords: ['石膏', 'CaSO4', '取代胶体上Na离子', '易溶性钠盐', '排出土体'],
-      examTip: '区分口诀：酸性土用石灰（CaO/Ca(OH)2），碱性土用石膏（CaSO4）配水洗盐！',
+        '**碱性土的化学改良**主要施用**石膏（CaSO4·2H2O）**：溶解出的 **Ca2+ 离子取代土壤胶体上吸附的 Na+ 离子**，并与碳酸钠反应生成难溶 CaCO3；所产生的**易溶性中性钠盐（Na2SO4）随灌溉水淋洗排出土体**，从而降低土壤碱化度（ESP）和 pH，使分散胶体重新凝聚形成良好团聚结构。',
+      keywords: ['石膏', 'CaSO4·2H2O', '取代交换性Na+', 'Na2SO4', '随水淋洗排出'],
+      examTip: '区分口诀：酸性土施石灰（CaO / Ca(OH)2 / CaCO3），碱性土施石膏（CaSO4·2H2O）配灌水洗盐！',
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 25,
-      teacherNote: '碱性土的化学改良：石膏，Ca离子取代胶体上Na离子，产生的易溶性钠盐随水排出土体',
     },
     {
       id: 'ch3-blank-11',

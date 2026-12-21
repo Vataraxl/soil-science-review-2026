@@ -302,7 +302,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
         </div>
       </section>
 
-      {/* 期中小测薄弱项急救包 & 我的 29 条课堂重点原话直达 */}
+      {/* 期中小测薄弱项急救包 & 全书讲义留白直达 */}
       <section
         className="card-cream mobile-card-pad"
         style={{
@@ -325,8 +325,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
               <span className="badge badge-coral">🩺 期中小测薄弱项急救包</span>
-              <span className="badge badge-amber">
-                ⭐ 课堂原版重点 {summary.userNotesMastered}/{summary.userNotesTotal || 29} 已过关
+              <span className="badge badge-cream">
+                全书留白 {summary.masteredBlanks}/{summary.totalBlanks} 已攻克（含笔记已校对 {summary.userNotesTotal} 条）
               </span>
             </div>
             <h2 style={{ fontSize: 21 }}>针对期中失分点：胶体双电层四层构造 × 蒙脱石/高岭石秒判</h2>
@@ -344,10 +344,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             <button
               type="button"
               className="btn btn-dark btn-sm"
-              onClick={() => onNavigate('blanks', { onlyUserNotes: true })}
+              onClick={() => onNavigate('blanks')}
             >
               <Sparkles size={15} />
-              <span>⭐ 我的 {summary.userNotesTotal || 29} 条课堂重点原话</span>
+              <span>攻克全书 {summary.totalBlanks} 条讲义留白</span>
             </button>
           </div>
         </div>

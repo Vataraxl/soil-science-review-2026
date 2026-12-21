@@ -450,11 +450,10 @@ export const ch4Data: ChapterData = {
       standardAnswer:
         '影响土壤微生物生长的七大环境因素包括：1）**温度**（0℃ 以下极慢，一般微生物最适温度 25~35℃）；2）**水分及其有效性**（调节细胞代谢与溶质扩散）；3）**pH 值**（酸性利真菌，中性微碱性利细菌）；4）**氧气**（决定好氧、厌氧与兼性呼吸类群分布）；5）**Eh（氧化还原电位）**；6）**生物因素**（微生物间竞争、拮抗、共生及原生动物捕食调节）；7）**土壤耕作管理**（翻耕、灌溉、施肥与覆盖）。',
       keywords: ['温度', '水分及其有效性', 'pH', '氧气', 'Eh', '生物因素', '土壤耕作管理'],
-      examTip: '第 7 页最后只列标题未写正文，务必把课堂笔记补充的“氧气、Eh、生物因素、土壤耕作管理”等 7 项全部答全！',
+      examTip: '第 7 页最后只列标题未写正文，答题务必写全“温度、水分及其有效性、pH、氧气、Eh、生物因素、土壤耕作管理”7 项！',
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 6,
-      teacherNote: '影响土壤微生物生长的环境因素：温度，水分及其有效性，pH，氧气，Eh，生物因素，土壤耕作管理',
     },
     {
       id: 'ch4-blank-3',
@@ -472,7 +471,6 @@ export const ch4Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 8,
-      teacherNote: '土壤有机质SOM（广义）：土壤中所有含碳的有机物质，包括各种动植物残体，微生物及其分解和合成的各种有机物质',
     },
     {
       id: 'ch4-blank-14',
@@ -490,7 +488,6 @@ export const ch4Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 9,
-      teacherNote: '土壤有机质SOM（狭义）：有机物质残体经微生物作用形成的一类特殊的，复杂的，性质比较稳定的有机化合物',
     },
     {
       id: 'ch4-blank-4',
@@ -508,7 +505,6 @@ export const ch4Data: ChapterData = {
       importance: 'high',
       isUserClassNote: true,
       classNoteIndex: 10,
-      teacherNote: 'SOM的来源：动植物残体，微生物，工农业副产品',
     },
     {
       id: 'ch4-blank-5',
@@ -520,13 +516,12 @@ export const ch4Data: ChapterData = {
       prompt: '请补全第 2 页“表示方法：土壤有机质含量（SOM）：”留白，写出其与土壤有机碳（SOC）的换算公式与系数的物理意义。',
       contextBefore: '土壤有机 C 含量（SOC）：用重铬酸钾氧化法测定出的土壤有机碳素的含量。基础单位是 g/kg。\n土壤有机质含量（SOM）：',
       standardAnswer:
-        '**SOM 一般为 SOC × 1.724**（单位为 % 或 g/kg），其中 SOC 为重铬酸钾氧化法测定的土壤有机碳含量。换算系数 **1.724**（贝米伦系数）源自土壤有机质平均含碳量约为 **58%**（100 / 58 ≈ 1.724）。',
-      keywords: ['SOC', '1.724', '贝米伦系数', '58%', '重铬酸钾'],
-      examTip: '填空与计算高频考题！记住 SOM = SOC × 1.724 以及 58% 平均含碳量的倒数关系。',
+        '重铬酸钾氧化法测得土壤有机碳含量（**SOC**，单位 g/kg 或 %）后，按经验公式 **SOM = SOC × 1.724** 换算为土壤有机质含量（**SOM**）。换算系数 **1.724**（贝米伦系数）来源于土壤有机质平均含碳量约为 **58%**（即 100 / 58 ≈ 1.724）。',
+      keywords: ['SOM = SOC × 1.724', '贝米伦系数', '58%', '重铬酸钾氧化法', 'SOC'],
+      examTip: '填空与计算高频考题！切记换算系数精确值 **1.724**（不要简写为 1.7）及其依据：有机质平均含碳量约 58%。',
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 11,
-      teacherNote: 'SOM一般为SOCx1.724',
     },
     {
       id: 'ch4-blank-15',
@@ -538,13 +533,12 @@ export const ch4Data: ChapterData = {
       prompt: '补全第 4 页“单糖 ───→”在有 O2 条件下的矿化分解产物（对比讲义已印出的“缺氧：有机酸、CH4、H2，少量能量”）。',
       contextBefore: '矿化过程：土壤有机质在微生物的作用下被分解成二氧化碳和水，并释放出其矿质养分的过程。\n单糖 ───→  [此处有氧过程留白]   |   缺氧：有机酸、CH4、H2，少量能量',
       standardAnswer:
-        '**单糖在有 O2 下在酶催化下彻底氧化分解，生成 CO2、H2O、能量和矿质养分**（相对地，缺氧条件下只能发生不彻底分解，生成有机酸、CH4、H2 与少量能量）。',
-      keywords: ['有O2', '酶催化', 'CO2', 'H2O', '能量和养分'],
-      examTip: '讲义 P4 只把“缺氧”产物印在箭头右侧，有氧产物（CO2、H2O、能量和养分）为当堂板书留白重点！',
+        '单糖在**好氧（有 O2）**条件下，经**酶催化**彻底氧化分解，生成 **CO2、H2O**，释放**能量**并归还**矿质养分**（对比：在缺氧嫌气条件下只能发生不彻底分解，生成有机酸、CH4、H2 及少量能量）。',
+      keywords: ['有O2', '酶催化', 'CO2', 'H2O', '能量和矿质养分'],
+      examTip: '讲义 P4 只把“缺氧”产物印在箭头右侧，有氧完全氧化产物（CO2、H2O、能量和矿质养分）是重点填空。',
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 12,
-      teacherNote: '单糖在有O2下在酶催化下氧化分解生成CO2，H2O，能量和养分',
     },
     {
       id: 'ch4-blank-13',
@@ -562,7 +556,6 @@ export const ch4Data: ChapterData = {
       importance: 'core',
       isUserClassNote: true,
       classNoteIndex: 7,
-      teacherNote: '影响土壤有机质分解和转化的因素：有机残体的新鲜程度，细碎程度，碳氮比，土壤特性',
     },
     {
       id: 'ch4-blank-6',
