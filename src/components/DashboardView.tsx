@@ -921,7 +921,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
           >
             <Download size={15} style={{ flexShrink: 0 }} />
-            <span>仿真 A 卷 · 空白试题版（6 页）</span>
+            <span>仿真 A 卷 · 空白试题版（5 页）</span>
           </a>
 
           <a
@@ -933,7 +933,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
           >
             <Download size={15} style={{ flexShrink: 0 }} />
-            <span>仿真 A 卷 · 参考答案与解析（7 页）</span>
+            <span>仿真 A 卷 · 参考答案与解析（6 页）</span>
           </a>
 
           <a
@@ -945,7 +945,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
           >
             <Download size={15} style={{ flexShrink: 0 }} />
-            <span>仿真 B 卷 · 空白试题版（6 页）</span>
+            <span>仿真 B 卷 · 空白试题版（5 页）</span>
           </a>
 
           <a

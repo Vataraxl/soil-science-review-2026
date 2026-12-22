@@ -108,7 +108,7 @@ function letterOf(idx) {
 
 function formatFillAnswerParts(raw) {
   const parts = String(raw ?? '')
-    .split('|')
+    .split(/[｜|]/)
     .map((s) => s.trim())
     .filter(Boolean);
   if (parts.length === 0) return { primary: '', alts: [] };
@@ -116,7 +116,8 @@ function formatFillAnswerParts(raw) {
 }
 
 function highlightKeywords(text, keywords) {
-  let html = escapeHtml(text).replace(/\n/g, '<br />');
+  const cleaned = String(text ?? '').replace(/\*\*([\s\S]+?)\*\*/g, '$1');
+  let html = escapeHtml(cleaned).replace(/\n/g, '<br />');
   const sorted = [...(keywords ?? [])]
     .filter((k) => k && k.trim().length > 0)
     .sort((a, b) => b.length - a.length);
