@@ -2,6 +2,7 @@
   "name": "soil-science-review-2026",
   "private": true,
   "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "2026年基础土壤学课程期末复习与交互学习平台",
   "type": "module",
   "scripts": {

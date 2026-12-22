@@ -27,3 +27,9 @@ npm run build
 ```
 
 构建产物位于 `dist/index.html`（单文件内联打包，不依赖外网资源）。学习进度自动保存在浏览器 `localStorage`（键名 `soil_review_2026_v1`），并支持通过顶栏“学习备份”导出/导入 JSON 文件。
+
+## 许可协议
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 协议（`LicenseRef-MITNC-1.0`）。
