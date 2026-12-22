@@ -359,7 +359,11 @@ export const App: React.FC = () => {
       )}
 
       {activeTab === 'exam' && (
-        <ExamView progress={progress} onSubmitExam={handleSubmitExam} />
+        <ExamView
+          progress={progress}
+          onSubmitExam={handleSubmitExam}
+          onRecordMistake={handleRecordMistake}
+        />
       )}
 
       {activeTab === 'mistakes' && (

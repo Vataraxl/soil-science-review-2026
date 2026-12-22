@@ -614,7 +614,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
           <p style={{ fontSize: 13, color: 'var(--color-muted)', flex: 1 }}>
             {summary.latestExam
               ? `最近模考（${summary.latestExam.paperId}卷）：${summary.latestExam.totalScore}/${summary.latestExam.maxScore} 分。`
-              : '尚未完成仿真模考，建议刷完章节后检验一次。'}
+              : '尚未完成仿真模考，已内置 A/B 仿真卷与历年模拟题 2合1（78 题）。'}
             {summary.mistakesList.length > 0
               ? ` 当前有 ${summary.mistakesList.length} 道待重练错题。`
               : ' 当前错题已全部清零。'}
@@ -958,6 +958,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
           >
             <Download size={15} style={{ flexShrink: 0 }} />
             <span>仿真 B 卷 · 参考答案与解析（7 页）</span>
+          </a>
+
+          <a
+            href="./downloads/soil-past-mocks-2in1-2026.pdf"
+            download="2026基础土壤学_历年模拟题精编_2合1含答案.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
+          >
+            <Download size={15} style={{ flexShrink: 0 }} />
+            <span>历年模拟题精编（2合1 含答案 · 13 页）</span>
           </a>
         </div>
       </section>

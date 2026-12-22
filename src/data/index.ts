@@ -7,8 +7,20 @@ import { ch5Data } from './ch5';
 import { ch6Data } from './ch6';
 import { compareDrills, numberDrills } from './drills';
 import { examPapers } from './exams';
+import { pastMockPapers } from './pastMocks';
 
-export { ch1Data, ch2Data, ch3Data, ch4Data, ch5Data, ch6Data, numberDrills, compareDrills, examPapers };
+export {
+  ch1Data,
+  ch2Data,
+  ch3Data,
+  ch4Data,
+  ch5Data,
+  ch6Data,
+  numberDrills,
+  compareDrills,
+  examPapers,
+  pastMockPapers,
+};
 
 export const allChapters: ChapterData[] = [
   ch1Data,

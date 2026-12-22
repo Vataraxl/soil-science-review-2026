@@ -25,6 +25,7 @@ import {
   UserProgressState,
 } from '../types/soil';
 import RichText from './RichText';
+import PastMocksPanel from './PastMocksPanel';
 
 export interface ExamViewProps {
   progress: UserProgressState;
@@ -32,6 +33,7 @@ export interface ExamViewProps {
     attempt: ExamAttemptRecord,
     newMistakes: Omit<MistakeRecord, 'wrongCount' | 'lastWrongAt'>[],
   ) => void;
+  onRecordMistake?: (item: Omit<MistakeRecord, 'wrongCount' | 'lastWrongAt'>) => void;
 }
 
 type ExamSectionKey = 'term' | 'judge' | 'fill' | 'choice' | 'short' | 'essay';
@@ -192,7 +194,8 @@ interface NumberedExamItem {
  * 2. 支持 90 分钟倒计时（暂停/自由模式）、考情结构胶囊快跳与题号快速导航；
  * 3. 客观题交卷自动判分并记入错题本，主观题支持关键词扫描标绿/标红与分章掌握柱状诊断图。
  */
-export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) => {
+export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam, onRecordMistake }) => {
+  const [viewMode, setViewMode] = useState<'A' | 'B' | 'past'>('A');
   const [paperId, setPaperId] = useState<'A' | 'B'>(examPapers[0]?.id ?? 'A');
   const paper: ExamPaper | undefined = useMemo(
     () => examPapers.find((p) => p.id === paperId) ?? examPapers[0],
@@ -292,6 +295,7 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
   // 切换试卷时重置作答与计时器
   const switchPaper = (nextId: 'A' | 'B') => {
     const nextPaper = examPapers.find((p) => p.id === nextId);
+    setViewMode(nextId);
     setPaperId(nextId);
     setAnswers(EMPTY_ANSWERS);
     setSubmitted(false);
@@ -310,7 +314,7 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
 
   // 倒计时心跳
   useEffect(() => {
-    if (freeMode || !timerRunning || submitted) return;
+    if (viewMode === 'past' || freeMode || !timerRunning || submitted) return;
     const id = window.setInterval(() => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
@@ -321,7 +325,7 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [freeMode, timerRunning, submitted]);
+  }, [viewMode, freeMode, timerRunning, submitted]);
 
   const isQuestionAnswered = (q: ExamQuestion): boolean => {
     switch (q.type) {
@@ -1138,7 +1142,11 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
                 }}
               >
                 <ClipboardCheck size={13} />
-                <span>满分 {paper.totalScore} 分 · 全真模拟考试</span>
+                <span>
+                  {viewMode === 'past'
+                    ? '2 合 1 题答合一 · 78 题'
+                    : `满分 ${paper.totalScore} 分 · 全真模拟考试`}
+                </span>
               </span>
               {progress.examHistory.length > 0 && (
                 <span
@@ -1156,29 +1164,43 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
               )}
             </div>
             <h1 style={{ fontSize: 'clamp(21px, 3.2vw, 28px)', color: 'var(--color-on-dark)', marginTop: 8 }}>
-              {paper.title}
+              {viewMode === 'past' ? '历年模拟题精编（2 合 1）' : paper.title}
             </h1>
             <p style={{ fontSize: 13, color: 'var(--color-on-dark-soft)', marginTop: 4 }}>
-              {paper.subtitle}
+              {viewMode === 'past'
+                ? '历年模拟卷（一）40 题 + 历年模拟卷（二）38 题，已合并去重并配齐规范参考答案与采分关键词'
+                : paper.subtitle}
             </p>
           </div>
 
-          {/* A/B 卷切换按钮 */}
+          {/* A/B 卷与历年模拟题切换按钮 */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {examPapers.map((ep) => (
               <button
                 key={ep.id}
                 type="button"
-                className={`btn btn-sm ${ep.id === paper.id ? 'btn-primary' : 'btn-dark'}`}
+                className={`btn btn-sm ${viewMode === ep.id ? 'btn-primary' : 'btn-dark'}`}
                 onClick={() => switchPaper(ep.id)}
               >
                 模拟 {ep.id} 卷 ({ep.totalScore}分)
               </button>
             ))}
+            <button
+              type="button"
+              className={`btn btn-sm ${viewMode === 'past' ? 'btn-primary' : 'btn-dark'}`}
+              onClick={() => {
+                setViewMode('past');
+                setTimerRunning(false);
+              }}
+            >
+              历年模拟题（2合1 · 78题）
+            </button>
           </div>
         </div>
 
-        {/* 2026 期末官方考情与 6 大题型结构快跳条 */}
+        {viewMode !== 'past' && (
+          <>
+            {/* 2026 期末官方考情与 6 大题型结构快跳条 */}
         <div
           style={{
             backgroundColor: 'var(--bg-surface-dark-elevated)',
@@ -1320,10 +1342,16 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
             )}
           </div>
         </div>
+          </>
+        )}
       </section>
 
-      {/* 交卷诊断报告与分章柱状图 */}
-      {submitted && diagnosticSummary && (
+      {viewMode === 'past' ? (
+        <PastMocksPanel onRecordMistake={onRecordMistake} />
+      ) : (
+        <>
+          {/* 交卷诊断报告与分章柱状图 */}
+          {submitted && diagnosticSummary && (
         <section
           className="card-canvas"
           style={{
@@ -1729,6 +1757,8 @@ export const ExamView: React.FC<ExamViewProps> = ({ progress, onSubmitExam }) =>
             <span>确认交卷并生成诊断报告</span>
           </button>
         </div>
+      )}
+        </>
       )}
     </div>
   );
