@@ -909,7 +909,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
             style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
           >
             <Download size={15} style={{ flexShrink: 0 }} />
-            <span>高频知识点精背手册（12–16 页高频精编舒朗黑白打印版）</span>
+            <span>高频知识点精背手册（12 页黑白打印版）</span>
           </a>
 
           <a
@@ -934,6 +934,30 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ progress, onNaviga
           >
             <Download size={15} style={{ flexShrink: 0 }} />
             <span>仿真 A 卷 · 参考答案与解析（7 页）</span>
+          </a>
+
+          <a
+            href="./downloads/soil-exam-B-2026.pdf"
+            download="2026基础土壤学期末仿真试卷_B卷_试题版.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
+          >
+            <Download size={15} style={{ flexShrink: 0 }} />
+            <span>仿真 B 卷 · 空白试题版（6 页）</span>
+          </a>
+
+          <a
+            href="./downloads/soil-exam-B-answers-2026.pdf"
+            download="2026基础土壤学期末仿真试卷_B卷_参考答案与解析.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            style={{ width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: 42, padding: '10px 14px', textAlign: 'center', lineHeight: 1.35 }}
+          >
+            <Download size={15} style={{ flexShrink: 0 }} />
+            <span>仿真 B 卷 · 参考答案与解析（7 页）</span>
           </a>
         </div>
       </section>
